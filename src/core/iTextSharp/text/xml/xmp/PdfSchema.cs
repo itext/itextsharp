@@ -47,7 +47,7 @@ namespace iTextSharp.text.xml.xmp {
     /**
     * An implementation of an XmpSchema.
     */
-    [Obsolete]
+    [Obsolete("For internal use only. If you want to use iText, please use a dependency on iText 7. ")]
     public class PdfSchema : XmpSchema {
         
         /** default namespace identifier*/
@@ -65,7 +65,7 @@ namespace iTextSharp.text.xml.xmp {
         * @throws IOException
         */
         public PdfSchema() : base("xmlns:" + DEFAULT_XPATH_ID + "=\"" + DEFAULT_XPATH_URI + "\"") {
-            AddProducer(Version.GetCurrentProducer);
+            AddProducer(Version.GetInstance().GetVersion);
         }
         
         /**

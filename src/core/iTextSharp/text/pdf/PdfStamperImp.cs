@@ -59,6 +59,7 @@ using iTextSharp.xmp;
 using iTextSharp.xmp.options;
 
 namespace iTextSharp.text.pdf {
+    [Obsolete("For internal use only. If you want to use iText, please use a dependency on iText 7. ")]
     public class PdfStamperImp : PdfWriter {
         internal Dictionary<PdfReader, IntHashtable> readers2intrefs = new Dictionary<PdfReader,IntHashtable>();
         internal Dictionary<PdfReader, RandomAccessFileOrArray> readers2file = new Dictionary<PdfReader,RandomAccessFileOrArray>();
@@ -286,35 +287,22 @@ namespace iTextSharp.text.pdf {
             }
             PdfDictionary oldInfo = reader.Trailer.GetAsDict(PdfName.INFO);
             String producer = null;
-            String oldProducer = null;
             if (oldInfo != null && oldInfo.Get(PdfName.PRODUCER) != null) {
-                oldProducer = oldInfo.GetAsString(PdfName.PRODUCER).ToUnicodeString();
+                producer = oldInfo.GetAsString(PdfName.PRODUCER).ToUnicodeString();
             }
-            if (UnifiedVersion.IsAGPLVersion()) {
-                // Old mechanism of producer line modifying
-                if (oldProducer != null) {
-                    producer = oldProducer;
-                }
-
-                Version version = Version.GetInstance();
-                if (producer == null || version.GetVersion.IndexOf(version.Product) == -1) {
-                    producer = version.GetVersion;
-                } else {
-                    int idx = producer.IndexOf("; modified using");
-                    
-                    StringBuilder buf;
-                    if (idx == -1)
-                        buf = new StringBuilder(producer);
-                    else
-                        buf = new StringBuilder(producer.Substring(0, idx));
-                    buf.Append("; modified using ");
-                    buf.Append(version.GetVersion);
-                    producer = buf.ToString();
-                }
+            Version version = Version.GetInstance();
+            if (producer == null || version.GetVersion.IndexOf(version.Product) == -1) {
+                producer = version.GetVersion;
             } else {
-                // Unified mechanism of producer line modifying
-                producer = UnifiedVersion.GetProducer(oldProducer);
-                // Event has been sent and confirmed on reading it by PdfReader
+                int idx = producer.IndexOf("; modified using");
+                StringBuilder buf;
+                if (idx == -1)
+                    buf = new StringBuilder(producer);
+                else
+                    buf = new StringBuilder(producer.Substring(0, idx));
+                buf.Append("; modified using ");
+                buf.Append(version.GetVersion);
+                producer = buf.ToString();
             }
             PdfIndirectReference info = null;
             PdfDictionary newInfo = new PdfDictionary();
@@ -410,10 +398,6 @@ namespace iTextSharp.text.pdf {
                 }
             }
             Close(info, skipInfo);
-            
-            if (!UnifiedVersion.IsAGPLVersion()) {
-                UnifiedVersion.OnEventStatistic(this.os.Counter, reader.NumberOfPages);
-            }
         }
 
         protected virtual void Close(PdfIndirectReference info, int skipInfo) {

@@ -63,6 +63,7 @@ namespace iTextSharp.text.pdf {
     * @author Paulo Soares
     * @author Kazuya Ujihara
     */
+    [Obsolete("For internal use only. If you want to use iText, please use a dependency on iText 7. ")]
     public class PdfReader : IPdfViewerPreferences, IDisposable {
         private const string RC2_CBC_OID = "1.2.840.113549.3.2";
 
@@ -188,10 +189,6 @@ namespace iTextSharp.text.pdf {
                 throw e;
             }
             GetCounter().Read(fileLength);
-            
-            if (!UnifiedVersion.IsAGPLVersion()) {
-                UnifiedVersion.OnEventUsage();
-            }
         }
 
         /** Reads and parses a PDF document.

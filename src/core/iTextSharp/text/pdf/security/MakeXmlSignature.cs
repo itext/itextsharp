@@ -55,6 +55,7 @@ namespace iTextSharp.text.pdf.security
     /**
      * Class that signs your XML.
      */
+    [Obsolete("For internal use only. If you want to use iText, please use a dependency on iText 7. ")]
     public class MakeXmlSignature
     {
         /**
@@ -191,19 +192,12 @@ namespace iTextSharp.text.pdf.security
         }
 
         private static void NormalizeNamespaces(XPathNavigator src, XPathNavigator dest) {
-            NormalizeNamespaces(src, dest, null);
-        }
-
-        private static void NormalizeNamespaces(XPathNavigator src, XPathNavigator dest, string excludedNs) {
             IDictionary<string, string> dictLocal = src.GetNamespacesInScope(XmlNamespaceScope.ExcludeXml);
             IDictionary<string, string> dictExclude = dest.GetNamespacesInScope(XmlNamespaceScope.Local);
 
-            foreach (KeyValuePair<string, string> pair in dictLocal) {
-                if (!dictExclude.ContainsKey(pair.Key) && !pair.Value.Equals(excludedNs)) {
-                    dest.CreateAttribute("xmlns", pair.Key, 
-                        "http://www.w3.org/2000/xmlns/", pair.Value);
-                }
-            }
+            foreach(KeyValuePair<string, string> pair in dictLocal)
+                if(!dictExclude.ContainsKey(pair.Key))
+                    dest.CreateAttribute("xmlns", pair.Key, "http://www.w3.org/2000/xmlns/", pair.Value);
         }
 
         private static byte[] CalculateC14nByteRange(XmlDocument doc) {
@@ -474,9 +468,7 @@ namespace iTextSharp.text.pdf.security
             originalDoc.DocumentElement.AppendChild(signature);
 
             XmlElement signedInfoDigest = (XmlElement)signedInfo.CloneNode(true);
-            // We shouldn't add SecurityConstants.XADES_132_URI namespace for compatibility with SignedInfo code
-            NormalizeNamespaces(signedInfo.CreateNavigator(), signedInfoDigest.CreateNavigator(), 
-                SecurityConstants.XADES_132_URI);
+            NormalizeNamespaces(signedInfo.CreateNavigator(), signedInfoDigest.CreateNavigator());
             XmlDocument signedInfoDoc = new XmlDocument(originalDoc.NameTable);
             signedInfoDoc.XmlResolver = null;
             signedInfoDoc.LoadXml(signedInfoDigest.OuterXml);

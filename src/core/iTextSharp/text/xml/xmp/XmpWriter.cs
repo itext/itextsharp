@@ -56,6 +56,7 @@ namespace iTextSharp.text.xml.xmp {
      * complete XMP specification.
      */
 
+    [Obsolete("For internal use only. If you want to use iText, please use a dependency on iText 7. ")]
     public class XmpWriter {
 
         /** A possible charset for the XMP. */
@@ -92,7 +93,7 @@ namespace iTextSharp.text.xml.xmp {
             xmpMeta.ObjectName = "";
             try {
                 xmpMeta.SetProperty(XmpConst.NS_DC, DublinCoreProperties.FORMAT, "application/pdf");
-                xmpMeta.SetProperty(XmpConst.NS_PDF, PdfProperties.PRODUCER, Version.GetCurrentProducer);
+                xmpMeta.SetProperty(XmpConst.NS_PDF, PdfProperties.PRODUCER, Version.GetInstance().GetVersion);
             }
             catch (XmpException) {}
         }

@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using System.IO;
+using Org.BouncyCastle.Utilities.Collections;
 using iTextSharp.text.xml.simpleparser;
 using iTextSharp.text.xml.xmp;
 using iTextSharp.xmp.options;
@@ -43,6 +45,7 @@ namespace iTextSharp.xmp.impl {
     /// 
     /// @since   11.07.2006
     /// </summary>
+    [Obsolete("For internal use only. If you want to use iText, please use a dependency on iText 7. ")]
     public class XmpSerializerRdf {
         /// <summary>
         /// default padding </summary>
@@ -71,8 +74,8 @@ namespace iTextSharp.xmp.impl {
 
         /// <summary>
         /// a set of all rdf attribute qualifier </summary>
-        internal static readonly ICollection<string> RDF_ATTR_QUALIFIER =
-            new HashSet<string>(new string[] { XmpConst.XML_LANG, "rdf:resource", "rdf:ID", "rdf:bagID", "rdf:nodeID" });
+        internal static readonly ISet<string> RDF_ATTR_QUALIFIER =
+            new HashSet<string>(new string[] {XmpConst.XML_LANG, "rdf:resource", "rdf:ID", "rdf:bagID", "rdf:nodeID"});
 
         /// <summary>
         /// the stored serialization options </summary>
@@ -339,7 +342,7 @@ namespace iTextSharp.xmp.impl {
             WriteTreeName();
 
             // Write all necessary xmlns attributes.
-            ICollection<string> usedPrefixes = new HashSet<string>();
+            ISet<string> usedPrefixes = new HashSet<string>();
             usedPrefixes.Add("xml");
             usedPrefixes.Add("rdf");
 
@@ -739,7 +742,7 @@ namespace iTextSharp.xmp.impl {
         /// <param name="usedPrefixes"> a set containing currently used prefixes </param>
         /// <param name="indent"> the current indent level </param>
         /// <exception cref="IOException"> Forwards all writer exceptions. </exception>
-        private void DeclareUsedNamespaces(XmpNode node, ICollection<string> usedPrefixes, int indent) {
+        private void DeclareUsedNamespaces(XmpNode node, ISet<string> usedPrefixes, int indent) {
             if (node.Options.SchemaNode) {
                 // The schema node name is the URI, the value is the prefix.
                 string prefix = node.Value.Substring(0, node.Value.Length - 1);
@@ -778,7 +781,7 @@ namespace iTextSharp.xmp.impl {
         /// <param name="usedPrefixes"> a set containing currently used prefixes </param>
         /// <param name="indent"> the current indent level </param>
         /// <exception cref="IOException"> Forwards all writer exceptions. </exception>
-        private void DeclareNamespace(string prefix, string @namespace, ICollection<string> usedPrefixes, int indent) {
+        private void DeclareNamespace(string prefix, string @namespace, ISet<string> usedPrefixes, int indent) {
             if (@namespace == null) {
                 // prefix contains qname, extract prefix and lookup namespace with prefix
                 QName qname = new QName(prefix);
@@ -817,7 +820,7 @@ namespace iTextSharp.xmp.impl {
             Write(RDF_SCHEMA_START);
             WriteTreeName();
 
-            ICollection<string> usedPrefixes = new HashSet<string>();
+            ISet<string> usedPrefixes = new HashSet<string>();
             usedPrefixes.Add("xml");
             usedPrefixes.Add("rdf");
 

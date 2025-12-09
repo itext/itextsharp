@@ -42,10 +42,10 @@
  */
 using System;
 using System.Collections.Generic;
-using Org.BouncyCastle.Asn1;
 using Org.BouncyCastle.X509;
 using Org.BouncyCastle.Ocsp;
 using Org.BouncyCastle.Tsp;
+using Org.BouncyCastle.Asn1;
 using Org.BouncyCastle.Asn1.X509;
 using Org.BouncyCastle.Security.Certificates;
 namespace iTextSharp.text.pdf.security {
@@ -53,6 +53,7 @@ namespace iTextSharp.text.pdf.security {
     /**
      * This class consists of some methods that allow you to verify certificates.
      */
+    [Obsolete("For internal use only. If you want to use iText, please use a dependency on iText 7. ")]
     public static class CertificateVerification {
 
         /**

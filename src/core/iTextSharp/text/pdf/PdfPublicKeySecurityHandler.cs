@@ -100,6 +100,7 @@ namespace iTextSharp.text.pdf {
     /**
     * @author Aiken Sam (aikensam@ieee.org)
     */
+    [Obsolete("For internal use only. If you want to use iText, please use a dependency on iText 7. ")]
     public class PdfPublicKeySecurityHandler {
         
         private static readonly System.Security.Cryptography.RNGCryptoServiceProvider RNG = new System.Security.Cryptography.RNGCryptoServiceProvider();
@@ -227,7 +228,7 @@ namespace iTextSharp.text.pdf {
                 new Org.BouncyCastle.Asn1.Cms.IssuerAndSerialNumber(
                     tbscertificatestructure.Issuer, 
                     tbscertificatestructure.SerialNumber.Value);
-            IBufferedCipher cipher = CipherUtilities.GetCipher(algorithmidentifier.Algorithm);
+            IBufferedCipher cipher = CipherUtilities.GetCipher(algorithmidentifier.Algorithm.Id);
             cipher.Init(true, x509certificate.GetPublicKey());
             byte[] outp = new byte[10000];
             int len = cipher.DoFinal(abyte0, outp, 0);

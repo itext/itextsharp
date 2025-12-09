@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
   <metadata>
-    <id>iTextSharp</id>
-    <version>5.5.13.8-SNAPSHOT</version>
-    <title>iTextSharp</title>
+    <id>Xfa-iTextSharp</id>
+    <version>3.0.5-SNAPSHOT</version>
+    <title>Xfa-iTextSharp</title>
     <authors>iText Software</authors>
     <owners>Bruno Lowagie,Paulo Soares</owners>
     <licenseUrl>https://www.gnu.org/licenses/agpl.html</licenseUrl>
@@ -38,16 +38,11 @@ iText Community: https://www.nuget.org/packages/itext/</summary>
     <copyright>Copyright (c) 1998-2026 iText Group NV</copyright>
     <language>en-US</language>
     <tags>itext itextsharp c# .net csharp pdf</tags>
-    <dependencies>
-      <group targetFramework="net461">
-        <dependency id="BouncyCastle.Cryptography" version="2.7.0" />
-      </group>
-    </dependencies>
   </metadata>
 
   <files>
-    <file src="src\core\bin\Release\net461\itextsharp.dll" target="lib\net461" />
-    <file src="src\core\bin\Release\net461\itextsharp.xml" target="lib\net461" />
+    <file src="src\core\bin\Release\net461\xfaitextsharp.dll" target="lib\" />
+    <file src="src\core\bin\Release\net461\itextsharp.xml" target="lib\" />
     <file src="src\notice.txt" target="" />
     <file src="gnu-agpl-v3.0.md" target="" />
     <file src="LICENSE.md" target="" />
