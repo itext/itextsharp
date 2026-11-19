@@ -1,6 +1,6 @@
 /*
     This file is part of the iText (R) project.
-    Copyright (c) 1998-2022 iText Group NV
+    Copyright (c) 1998-2026 iText Group NV
     Authors: iText Software.
 
     This program is free software; you can redistribute it and/or modify
@@ -65,6 +65,7 @@ namespace iTextSharp.text.pdf {
     */
     [Obsolete("For internal use only. If you want to use iText, please use a dependency on iText 7. ")]
     public class PdfReader : IPdfViewerPreferences, IDisposable {
+        private const string RC2_CBC_OID = "1.2.840.113549.3.2";
 
         /**
          * The iText developers are not responsible if you decide to change the
@@ -877,7 +878,15 @@ namespace iTextSharp.text.pdf {
 
                     foreach (RecipientInformation recipientInfo in data.GetRecipientInfos().GetRecipients()) {
                         if (recipientInfo.RecipientID.Match(certificate) && !foundRecipient) {
-                            envelopedData = recipientInfo.GetContent(certificateKey);
+                            if (RC2_CBC_OID.Equals(data.EncryptionAlgOid)) {
+                                // BC refuses the constant-time RSA unwrap for variable-size ciphers; allow the legacy
+                                // unwrap only for the RC2 envelopes written by earlier iText versions.
+                                envelopedData = Org.BouncyCastle.Utilities.Properties.WithThreadProperty(
+                                    Org.BouncyCastle.Utilities.Properties.CmsAllowLenientRsaPkcs1, "true",
+                                    () => recipientInfo.GetContent(certificateKey));
+                            } else {
+                                envelopedData = recipientInfo.GetContent(certificateKey);
+                            }
                             foundRecipient = true;
                         }
                     }
@@ -2475,20 +2484,12 @@ namespace iTextSharp.text.pdf {
             if (streamDictionary is PRStream && null != ((PRStream)streamDictionary).Reader) {
                 memoryLimitsAwareHandler = ((PRStream)streamDictionary).Reader.GetMemoryLimitsAwareHandler();
             }
-            if (null != memoryLimitsAwareHandler) {
-                HashSet2<PdfName> filterSet = new HashSet2<PdfName>();
-                int index;
-                for (index = 0; index < filters.Count; index++) {
-                    PdfName filterName = (PdfName)filters[index];
-                    if (!filterSet.AddAndCheck(filterName)) {
-                        memoryLimitsAwareHandler.BeginDecompressedPdfStreamProcessing();
-                        break;
-                    }
-                }
-                if (index == filters.Count) { // The stream isn't suspicious. We shouldn't process it.
-                    memoryLimitsAwareHandler = null;
-                }
+            bool memoryLimitsAwarenessRequired = null != memoryLimitsAwareHandler &&
+                memoryLimitsAwareHandler.IsMemoryLimitsAwarenessRequiredOnDecompression((PRStream) streamDictionary);
+            if (memoryLimitsAwarenessRequired) {
+                memoryLimitsAwareHandler.BeginDecompressedPdfStreamProcessing();
             }
+
             List<PdfObject> dp = new List<PdfObject>();
             PdfObject dpo = GetPdfObjectRelease(streamDictionary.Get(PdfName.DECODEPARMS));
             if (dpo == null || (!dpo.IsDictionary() && !dpo.IsArray()))
@@ -2524,11 +2525,11 @@ namespace iTextSharp.text.pdf {
                     decodeParams = null;
                 }
                 b = filterHandler.Decode(b, filterName, decodeParams, streamDictionary);
-                if (null != memoryLimitsAwareHandler) {
+                if (memoryLimitsAwarenessRequired) {
                     memoryLimitsAwareHandler.ConsiderBytesOccupiedByDecompressedPdfStream(b.Length);
                 }
             }
-            if (null != memoryLimitsAwareHandler) {
+            if (memoryLimitsAwarenessRequired) {
                 memoryLimitsAwareHandler.EndDecompressedPdfStreamProcessing();
             }
             return b;

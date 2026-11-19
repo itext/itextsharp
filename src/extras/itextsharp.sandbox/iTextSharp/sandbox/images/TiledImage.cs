@@ -1,6 +1,6 @@
 /*
     This file is part of the iText (R) project.
-    Copyright (c) 1998-2022 iText Group NV
+    Copyright (c) 1998-2026 iText Group NV
     Authors: iText Software.
 
     This program is free software; you can redistribute it and/or modify
@@ -51,7 +51,7 @@ namespace iTextSharp.sandbox.images
     [Obsolete("For internal use only. If you want to use iText, please use a dependency on iText 7. ")]
     public class TiledImage
     {
-        public static readonly string IMAGE = "../../resources/images/bruno_ingeborg.jpg";
+        public static readonly string IMAGE = "../../../resources/images/bruno_ingeborg.jpg";
         public static readonly string DEST = "results/images/tiled_image.pdf";
 
         public static void Main(string[] args)

@@ -1,6 +1,6 @@
 /*
     This file is part of the iText (R) project.
-    Copyright (c) 1998-2022 iText Group NV
+    Copyright (c) 1998-2026 iText Group NV
     Authors: iText Software.
 
     This program is free software; you can redistribute it and/or modify
@@ -55,9 +55,9 @@ namespace itextsharp.tests.resources.text.signature
     [Obsolete("For internal use only. If you want to use iText, please use a dependency on iText 7. ")]
     public class XmlDSigRsaTest : XmlDSigTest {
 
-        public const String KeyStore = @"..\..\resources\text\pdf\signature\ds-rsa\key";
-        public const String Src = @"..\..\resources\text\pdf\signature\xfa.pdf";
-        public const String CmpDir = @"..\..\resources\text\pdf\signature\ds-rsa\";
+        public const String KeyStore = @"..\..\..\resources\text\pdf\signature\ds-rsa\key";
+        public const String Src = @"..\..\..\resources\text\pdf\signature\xfa.pdf";
+        public const String CmpDir = @"..\..\..\resources\text\pdf\signature\ds-rsa\";
         public const String DestDir = @"signatures\ds-rsa\";
 
         RSA publicKey;

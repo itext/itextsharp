@@ -1,6 +1,6 @@
 /*
     This file is part of the iText (R) project.
-    Copyright (c) 1998-2022 iText Group NV
+    Copyright (c) 1998-2026 iText Group NV
     Authors: iText Software.
 
     This program is free software; you can redistribute it and/or modify
@@ -54,7 +54,7 @@ namespace itextsharp.tests.iTextSharp.text.pdf.table {
     [TestFixture]
     [Obsolete("For internal use only. If you want to use iText, please use a dependency on iText 7. ")]
     public class RowspanTest {
-        private static readonly String CMP_FOLDER = @"..\..\resources\text\pdf\table\RowspanTest\";
+        private static readonly String CMP_FOLDER = @"..\..\..\resources\text\pdf\table\RowspanTest\";
         private static readonly String OUTPUT_FOLDER = @"table\RowspanTest\";
 
         [TestFixtureSetUp]

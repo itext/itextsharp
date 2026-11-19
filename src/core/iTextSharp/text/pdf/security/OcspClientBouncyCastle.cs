@@ -1,6 +1,6 @@
 /*
     This file is part of the iText (R) project.
-    Copyright (c) 1998-2022 iText Group NV
+    Copyright (c) 1998-2026 iText Group NV
     Authors: iText Software.
 
     This program is free software; you can redistribute it and/or modify
@@ -157,10 +157,12 @@ namespace iTextSharp.text.pdf.security {
             gen.AddRequest(id);
             
             // create details for nonce extension
-            System.Collections.Generic.IDictionary<DerObjectIdentifier, X509Extension> extensions = new Dictionary<DerObjectIdentifier, X509Extension>();
-            
-            extensions[OcspObjectIdentifiers.PkixOcspNonce] = new X509Extension(false, new DerOctetString(new DerOctetString(PdfEncryption.CreateDocumentId()).GetEncoded()));
-            
+            IDictionary<DerObjectIdentifier, X509Extension> extensions = 
+                new Dictionary<DerObjectIdentifier, X509Extension>();
+            DerOctetString extValue = new DerOctetString(new DerOctetString(
+                PdfEncryption.CreateDocumentId()).GetEncoded());
+            extensions[OcspObjectIdentifiers.PkixOcspNonce] = new X509Extension(false, extValue);
+
             gen.SetRequestExtensions(new X509Extensions(extensions));
             return gen.Generate();
         }

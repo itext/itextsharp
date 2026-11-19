@@ -1,6 +1,6 @@
 /*
     This file is part of the iText (R) project.
-    Copyright (c) 1998-2022 iText Group NV
+    Copyright (c) 1998-2026 iText Group NV
     Authors: iText Software.
 
     This program is free software; you can redistribute it and/or modify
@@ -47,6 +47,9 @@ using iTextSharp.text.pdf.crypto;
 namespace iTextSharp.text.pdf {
     [Obsolete("For internal use only. If you want to use iText, please use a dependency on iText 7. ")]
     public class OutputStreamEncryption : Stream {
+
+    private static readonly System.Security.Cryptography.RNGCryptoServiceProvider RNG = new System.Security.Cryptography.RNGCryptoServiceProvider();
+
     protected Stream outc;
     protected ARCFOUREncryption arcfour;
     protected AESCipher cipher;
@@ -60,7 +63,8 @@ namespace iTextSharp.text.pdf {
             this.outc = outc;
             aes = (revision == AES_128 || revision == AES_256);
             if (aes) {
-                byte[] iv = IVGenerator.GetIV();
+                byte[] iv = new byte[16];
+                RNG.GetBytes(iv);
                 byte[] nkey = new byte[len];
                 System.Array.Copy(key, off, nkey, 0, len);
                 cipher = new AESCipher(true, nkey, iv);

@@ -1,6 +1,6 @@
 /*
     This file is part of the iText (R) project.
-    Copyright (c) 1998-2022 iText Group NV
+    Copyright (c) 1998-2026 iText Group NV
     Authors: iText Software.
 
     This program is free software; you can redistribute it and/or modify
@@ -50,7 +50,7 @@ using iTextSharp.testutils;
 namespace itextsharp.tests.iTextSharp.text.pdf.ocg {
     [Obsolete("For internal use only. If you want to use iText, please use a dependency on iText 7. ")]
     public class OcgRemovalTest {
-        private static readonly String INPUT_DIR = @"..\..\resources\text\pdf\ocg\";
+        private static readonly String INPUT_DIR = @"..\..\..\resources\text\pdf\ocg\";
         private static readonly String INPUT = INPUT_DIR + "Example.pdf";
         private static readonly String CMP = INPUT_DIR + "cmp_Example.pdf";
         private static readonly String OUTPUT_DIR = "OCGTest/";

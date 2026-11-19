@@ -1,6 +1,6 @@
 /*
     This file is part of the iText (R) project.
-    Copyright (c) 1998-2022 iText Group NV
+    Copyright (c) 1998-2026 iText Group NV
     Authors: iText Software.
 
     This program is free software; you can redistribute it and/or modify
@@ -56,7 +56,7 @@ namespace iTextSharp.text.xml.xmp {
     public class XmpWriterTest {
 
         public static String OUT_FOLDER = "XmpWriterTest/";
-        public static String CMP_FOLDER = @"../../resources/text/xml/xmp/";
+        public static String CMP_FOLDER = @"../../../resources/text/xml/xmp/";
 
         [TestFixtureSetUp]
         virtual public void Init() {

@@ -1,6 +1,6 @@
 /*
     This file is part of the iText (R) project.
-    Copyright (c) 1998-2022 iText Group NV
+    Copyright (c) 1998-2026 iText Group NV
     Authors: iText Software.
 
     This program is free software; you can redistribute it and/or modify
@@ -67,7 +67,7 @@ namespace itextsharp.xmlworker.tests.iTextSharp.tool.xml.examples {
 
         private const String differenceImagePrefix = "difference";
 
-        protected static string RESOURCES = @"..\..\resources\com\itextpdf\";
+        protected static string RESOURCES = @"..\..\..\resources\com\itextpdf\";
 
         [SetUp]
         public virtual void SetUp() {
